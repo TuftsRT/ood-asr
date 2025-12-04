@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# pmn 2025
+
+# Clean the environment
+module purge
+echo "Modules purged"
+
+# Go to workding directory
+work_dir=<%= context.workdir %>
+echo "Going to work dir: $work_dir"
+
+if [ ! -d "$work_dir" ]; then
+	echo "$work_dir does not exist. Creating it..."
+	mkdir -p $work_dir
+fi
+cd $work_dir || { echo "Failed to cd into $work_dir"; exit 1; }
+echo "Went to work dir: $(pwd)"
+
+input_audio_directory=<%= context.audio_directory %>
+echo "Set input dir: $input_audio_directory"
+
+command="../scripts/asr.sh --audio_dir_path ${input_audio_directory}"
+echo "Running command $command"
+eval "$command"

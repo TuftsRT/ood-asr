@@ -19,6 +19,6 @@ echo "Went to work dir: $(pwd)"
 input_audio_directory=<%= context.audio_directory %>
 echo "Set input dir: $input_audio_directory"
 
-command="../scripts/asr.sh --audio_dir_path ${input_audio_directory}"
+command="./asr.sh --audio_dir_path ${input_audio_directory}"
 echo "Running command $command"
 eval "$command"

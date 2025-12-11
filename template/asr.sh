@@ -50,7 +50,7 @@ module load ffmpeg/7.0.2
 alias asr-python='singularity exec --nv /cluster/tufts/apps/container/ai/images/pnadel_asr\:0.0.2.sif python'
 
 echo "Modules loaded. Beginning ASR..."
-asr-python ./run_asr.py --audio_dir_path "$AUDIO_PATH" || {
+asr-python run_asr.py --audio_dir_path "$AUDIO_PATH" || {
     echo "Error: ASR failed"
     exit 1
 }

@@ -13,8 +13,10 @@ if [ ! -d "$work_dir" ]; then
 	echo "$work_dir does not exist. Creating it..."
 	mkdir -p $work_dir
 fi
-cd $work_dir || { echo "Failed to cd into $work_dir"; exit 1; }
-echo "Went to work dir: $(pwd)"
+
+chmod -R 775 .
+echo "Current working dir: $(pwd)"
+echo "Current files in dir: $(ls -la)"
 
 input_audio_directory=<%= context.audio_directory %>
 echo "Set input dir: $input_audio_directory"

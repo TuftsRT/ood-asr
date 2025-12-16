@@ -3,10 +3,7 @@ cluster: "pax"
 bc_dynamic_js: true
 
 attributes:
-<%= File.read("/etc/ood/config/apps/dashboard/batch_connect/partials/all_partition.yml").indent(2) %>
-<%= File.read("/etc/ood/config/apps/dashboard/batch_connect/partials/gpu_type.yml").indent(2) %>
-<%= File.read("/etc/ood/config/apps/dashboard/batch_connect/partials/num_cores_generic.yml").indent(2) %>
-<%= File.read("/etc/ood/config/apps/dashboard/batch_connect/partials/num_memory_generic.yml").indent(2) %>
+<%= File.read("/etc/ood/config/apps/dashboard/batch_connect/partials/ai_tools.yml").indent(2) %>
 
   audio_directory:
     widget: "path_selector"
@@ -18,15 +15,6 @@ attributes:
       - /cluster/tufts
       - /cluster/home
   
-  workdir:
-    label: "Working Directory"
-    widget: "path_selector"
-    directory: "/cluster/tufts"      
-    required: false
-    label: Working directory
-    favorites:
-        - /cluster/tufts
-        - /cluster/home
 form:
   - bc_num_hours
   - num_cores
@@ -34,4 +22,3 @@ form:
   - partition
   - gpu_type 
   - audio_directory
-  - workdir

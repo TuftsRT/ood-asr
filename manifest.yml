@@ -1,7 +1,7 @@
 ---
-name: Automated Speech Recognition
+name: Automated Speech Recognition (ASR)
 category: Interactive Apps
-subcategory: AI
+subcategory: Research applications
 role: batch_connect
 description: |
-  This app allows users to apply a custom ASR workflow to a directory of audio files. 
+  The Automated Speech Recognition (ASR) is a purpose-built research application that converts audio to standardized transcripts (text) for researchers. This tool is not meant for personal use.

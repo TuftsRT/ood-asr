@@ -15,6 +15,16 @@ attributes:
       - /cluster/tufts
       - /cluster/home
   
+  workdir:
+    label: "Working Directory"
+    widget: "path_selector"
+    directory: "/cluster/tufts"      
+    required: false
+    label: Working directory
+    favorites:
+        - /cluster/tufts
+        - /cluster/home
+
 form:
   - bc_num_hours
   - num_cores
@@ -22,3 +32,4 @@ form:
   - gpu_partition
   - gpu_type 
   - audio_directory
+  - workdir

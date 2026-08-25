@@ -13,8 +13,8 @@ if [ ! -d "$work_dir" ]; then
 	echo "$work_dir does not exist. Creating it..."
 	mkdir -p $work_dir
 fi
-
-chmod -R 775 .
+# cd $work_dir || { echo "Failed to cd into $work_dir"; exit 1; }
+# echo "Went to work dir: $(pwd)"
 echo "Current working dir: $(pwd)"
 echo "Current files in dir: $(ls -la)"
 

@@ -1,13 +1,12 @@
 import whisper
 import torch
 import soundfile as sf
-from pyannote.audio import Pipeline
+from pyannote.audio import Pipeline, Model
 import re
 import glob
 import warnings
 from tqdm import tqdm
 import os
-warnings.filterwarnings('ignore')
 
 class TranscribeDiarize:
     def __init__(self, whisper_name, diarization_name, audio_path):
@@ -24,7 +23,7 @@ class TranscribeDiarize:
         return result
 
     def diarize(self):
-        pipeline = Pipeline.from_pretrained(self.diarization_name)
+        pipeline = Pipeline.from_pretrained(self.diarization_name, use_auth_token=False)
         pipeline = pipeline.to(torch.device(self.device))
         print("Pyannote loaded")
         dia = pipeline(self.audio_path)
@@ -89,3 +88,23 @@ class TranscribeDiarize:
         dia_str = str(dia).split('\n')
         transcript = self.build_transcript(dia_str, result)
         return transcript
+
+# def main():
+#     input_dir = "./test_inputs"
+#     wav_files = glob.glob(f"{input_dir}/*wav")
+
+#     for wav_file in tqdm(wav_files, total=len(wav_files), desc="Transcribing audio"):
+#         transcriber = TranscribeDiarize(
+#             "/cluster/tufts/tuftsai/models/whisper_compatible.pt", 
+#             "/cluster/tufts/tuftsai/models/pyannote_speaker-diarization-3.1/config.yaml", 
+#             wav_file
+#         )
+
+#         transcript = transcriber.run()
+#         output_dir = input_dir + "_outputs" 
+#         os.makedirs(output_dir, exist_ok=True)
+#         with open(f"{output_dir}/{wav_file.split('/')[-1].replace('.wav', '.txt')}", 'w') as f:
+#             f.write(transcript)
+
+# if __name__ == "__main__":
+#     main()

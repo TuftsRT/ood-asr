@@ -1,14 +1,21 @@
 # Export the module function if it exists
 [[ $(type -t module) == "function" ]] && export -f module
 
+# Helper: find a free TCP port
+find_port() {
+  python3 - <<'EOF'
+import socket
+s = socket.socket()
+s.bind(('', 0))
+port = s.getsockname()[1]
+s.close()
+print(port)
+EOF
+}
+export -f find_port
+
 # Export compute node the script is running on
-export host="$(hostname)"
+export host="$(hostname -s)"
 
 # Hardcode port since the variable is needed but the information isn't.
-export port=1234
-
-WORKING_DIR="<%= context.workdir %>"
-DATA_PATH="<%= context.data_path >"
-
-export working_path="$WORKING_DIR"
-export data_path="$DATA_PATH"
+export port="$(find_port)"

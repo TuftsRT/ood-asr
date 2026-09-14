@@ -1,82 +1,13 @@
 ---
-<%
-@partition_filter = :all
-_partial_path = '/etc/ood/config/apps/dashboard/batch_connect/partials/resource_discovery.erb'
-ERB.new(File.read(_partial_path)).result(binding)
-%>
-
 cluster: "pax"
 bc_dynamic_js: true
 
 attributes:
-<%= generate_partition_field.indent(2) %>
-<%= generate_gpu_type_field.indent(2) %>
-<%= generate_num_cores_field(
-      extra_help: "Scale this with the size and quantity of audio you are transcribing; " \
-                  "ASR models benefit from more cores for audio preprocessing and batching. " \
-                  "If unsure, the default above is a reasonable starting point.",
-      default_value: 8
-    ).indent(2) %>
-<%= generate_num_memory_field(
-      extra_help: "A simple starting point is roughly double your selected core count, in GB " \
-                  "(for example, 8 cores suggests about 16GB memory). Longer or higher-quality " \
-                  "audio files need proportionally more.",
-      default_value: 32
-    ).indent(2) %>
-<%= generate_num_hours_field.indent(2) %>
-
-  audio_directory:
-    widget: "path_selector"
-    required: true
-    label: "Input audio directory"
-    help: |
-      The file path to the directory of .wav files that will be transcribed.
-    favorites:
-      - /cluster/tufts
-      - /cluster/home
-
-  workdir:
-    label: "Working Directory"
-    widget: "path_selector"
-    directory: "/cluster/tufts"
-    required: false
-    label: Working directory
-    favorites:
-        - /cluster/tufts
-        - /cluster/home
-
-  docs_link_block:
-    widget: text_field
-    class: "d-none"
-    skip_label: true
-    help: |
-      For full documentation on this tool, see the [AI Tools guide](https://go.tufts.edu/AITools).
-
-  disclaimer_block:
-    widget: text_field
-    class: "d-none"
-    skip_label: true
-<% if File.exist?("/etc/ood/config/apps/dashboard/batch_connect/partials/ai_disclaimer.md")  %>
-    help: |
-<%= File.read("/etc/ood/config/apps/dashboard/batch_connect/partials/ai_disclaimer.md").indent(11) %>
-<%end%>
-
-  ta_qos:
-    widget: check_box
-    label: "Request priority start"
-    help: "Limited to 1 running job at a time. (--qos=interactive)"
-    value: "normal"
-    checked_value: "interactive"
-    unchecked_value: "normal"
+<%= File.read("/cluster/home/pnadel01/ondemand/dev/ai_tools.yml").indent(2) %>
 
 form:
-  - docs_link_block
-  - disclaimer_block
-  - partition
   - bc_num_hours
   - num_cores
   - num_memory
-  - gpu_type
-  - audio_directory
-  - workdir
-  - ta_qos
+  - partition
+  - gpu_type 

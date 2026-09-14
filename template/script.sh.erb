@@ -1,26 +1,29 @@
 #!/usr/bin/env bash
 # pmn 2025
 
+start=$SECONDS
+set -e
+shopt -s expand_aliases 
+
 # Clean the environment
 module purge
 echo "Modules purged"
 
-# Go to workding directory
-work_dir=<%= context.workdir %>
-echo "Going to work dir: $work_dir"
+module load singularity
+module load ai-tools
 
-if [ ! -d "$work_dir" ]; then
-	echo "$work_dir does not exist. Creating it..."
-	mkdir -p $work_dir
-fi
-# cd $work_dir || { echo "Failed to cd into $work_dir"; exit 1; }
-# echo "Went to work dir: $(pwd)"
-echo "Current working dir: $(pwd)"
-echo "Current files in dir: $(ls -la)"
+echo "Host: ${host}"
+echo "Port: ${port}"
 
-input_audio_directory=<%= context.audio_directory %>
-echo "Set input dir: $input_audio_directory"
+alias asr-python='singularity exec --cleanenv --nv /cluster/tufts/apps/container/ai/images/pnadel_asr:0.0.6.sif python'
+export TORCH_FORCE_WEIGHTS_ONLY_LOAD=0
 
-command="./asr.sh --audio_dir_path ${input_audio_directory}"
-echo "Running command $command"
-eval "$command"
+echo "Modules loaded. Beginning ASR..."
+asr-python -m streamlit run "${PWD}/asr-app.py" --server.port "${port}" --server.address 0.0.0.0  --server.headless true  --server.baseUrlPath "/node/${host}/${port}" --browser.gatherUsageStats false --server.enableCORS false --server.enableXsrfProtection false || {
+    echo "Error: ASR failed"
+    exit 1
+}
+
+duration=$(( SECONDS - start  ))
+duration_in_min=$(( duration/60  ))
+echo "ASR Process finished in $duration_in_min minutes!"

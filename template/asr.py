@@ -15,8 +15,7 @@ class TranscribeDiarize:
 
         self.diarization_name = diarization_name
         self.diarization_pipe = Pipeline.from_pretrained(
-            self.diarization_name,
-            token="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",
+            self.diarization_name
         ).to(torch.device(self.device))
 
         self.language = language

@@ -1,7 +1,6 @@
 ---
 name: Automated Speech Recognition
-category: Interactive Apps
-subcategory: AI
+category: "AI Apps"
 role: batch_connect
 description: |
   This app allows users to apply a custom ASR workflow to a directory of audio files. 
